@@ -14,10 +14,12 @@ app.use(express.json());
 
 // Routes
 const authRoutes = require("./routes/authRoutes");
-app.use("/api", authRoutes);
-
 const userRoutes = require("./routes/userRoutes");
+const cryptoRoutes = require("./routes/cryptoRoutes");
+
+app.use("/api", authRoutes);
 app.use("/api", userRoutes);
+app.use("/api", cryptoRoutes);
 
 // Test route
 app.get("/", (req, res) => {
@@ -29,6 +31,3 @@ const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
-const cryptoRoutes = require("./routes/cryptoRoutes");
-
-app.use("/api", cryptoRoutes);
