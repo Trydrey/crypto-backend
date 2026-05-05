@@ -9,15 +9,20 @@ const app = express();
 connectDB();
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: ['https://crypto-front.netlify.app', 'http://localhost:3000']
+}));
 app.use(express.json());
 
-// Routes
+// Routes (ALL mounted BEFORE listen)
 const authRoutes = require("./routes/authRoutes");
 app.use("/api", authRoutes);
 
 const userRoutes = require("./routes/userRoutes");
 app.use("/api", userRoutes);
+
+const cryptoRoutes = require("./routes/cryptoRoutes");
+app.use("/api", cryptoRoutes);
 
 // Test route
 app.get("/", (req, res) => {
@@ -25,10 +30,6 @@ app.get("/", (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
-
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
-const cryptoRoutes = require("./routes/cryptoRoutes");
-
-app.use("/api", cryptoRoutes);
